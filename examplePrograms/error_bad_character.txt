@@ -1,0 +1,3 @@
+int main() shuru
+    é medalo 1;
+khatam

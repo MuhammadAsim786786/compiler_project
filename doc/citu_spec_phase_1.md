@@ -160,7 +160,7 @@ Both tables support `insert(name, entry)` and `lookup(name)`.
 
 | Component         | Reads                      | Writes         |
 | ----------------- | -------------------------- | -------------- |
-| Lexer             | `prog.citu`                | `prog.tokens`  |
+| Lexer             | `prog.txt`                 | `prog.tokens`  |
 | Parser            | `prog.tokens`              | `prog.ast`     |
 | Semantic analyzer | `prog.ast`                 | `prog.symbols` |
 | Code generator    | `prog.ast`, `prog.symbols` | `prog.ir`      |

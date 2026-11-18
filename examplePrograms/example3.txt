@@ -1,0 +1,15 @@
+int smaller(int a, int b) shuru
+    agar (a < b) shuru
+        wapas a;
+    khatam
+    wapas b;
+khatam
+
+int main() shuru
+    x medalo 9;
+    y medalo 5;
+    m medalo smaller(x, y);
+    jabtak (m < 8) shuru
+        m medalo (m + 1);
+    khatam
+khatam

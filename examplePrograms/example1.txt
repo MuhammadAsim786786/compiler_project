@@ -1,0 +1,10 @@
+int main() shuru
+    x medalo 7;
+    y medalo 4;
+    agar (x < y) shuru
+        small medalo x;
+    khatam
+    warna shuru
+        small medalo y;
+    khatam
+khatam

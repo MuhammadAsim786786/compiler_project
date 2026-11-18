@@ -1,0 +1,8 @@
+int main() shuru
+    n medalo 1;
+    steps medalo 0;
+    jabtak (n < 100) shuru
+        n medalo (n + n);
+        steps medalo (steps + 1);
+    khatam
+khatam

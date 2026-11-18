@@ -1,0 +1,3 @@
+int main() shuru
+    x medalo 7;
+    y medalo 4;

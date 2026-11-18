@@ -1,0 +1,19 @@
+AST 1
+Program
+  Func name=main
+    Params
+    Block
+      Assign name=x
+        Num value=7
+      Assign name=y
+        Num value=4
+      If
+        Less
+          Var name=x
+          Var name=y
+        Block
+          Assign name=small
+            Var name=x
+        Block
+          Assign name=small
+            Var name=y
