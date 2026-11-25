@@ -1,0 +1,3 @@
+int main() shuru
+    x medalo bigger(1, 2);
+khatam

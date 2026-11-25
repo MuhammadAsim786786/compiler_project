@@ -1,0 +1,11 @@
+int f() shuru
+    wapas 1;
+khatam
+
+int f() shuru
+    wapas 2;
+khatam
+
+int main() shuru
+    x medalo f();
+khatam

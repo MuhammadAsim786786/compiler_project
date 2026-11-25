@@ -1,0 +1,4 @@
+int main() shuru
+    x medalo 5;
+    y medalo (x + z);
+khatam

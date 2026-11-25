@@ -1,0 +1,7 @@
+int smaller(int a, int b) shuru
+    wapas a;
+khatam
+
+int main() shuru
+    x medalo smaller(1);
+khatam
