@@ -32,4 +32,5 @@ struct VarTable {
 };
 
 Node readAst(istream& in);
+string nameOf(const Node& n);
 void analyze(const Node& program, ostream& out);
