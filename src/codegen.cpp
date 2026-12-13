@@ -1,4 +1,5 @@
 #include "codegen.h"
+#include <cctype>
 #include <map>
 #include <sstream>
 #include <stdexcept>
@@ -8,6 +9,7 @@ map<string, vector<string>> varsOf;
 ostringstream ir;
 int tempCount = 0;
 int labelCount = 0;
+bool optimized = true;
 
 void readSymbols(istream& in) {
     string line;
@@ -40,13 +42,23 @@ string newLabel() {
     return "L" + to_string(labelCount++);
 }
 
-string genExpr(const Node& n) {
+bool isNum(const string& s) {
+    return isdigit((unsigned char)s[0]);
+}
+
+string resultName(string target) {
+    if (optimized && target != "") return target;
+    return newTemp();
+}
+
+string genExpr(const Node& n, string target = "") {
     if (n.kind == "Num" || n.kind == "Var") return nameOf(n);
 
     if (n.kind == "Add") {
         string left = genExpr(n.kids[0]);
         string right = genExpr(n.kids[1]);
-        string t = newTemp();
+        if (optimized && isNum(left) && isNum(right)) return to_string(stoll(left) + stoll(right));
+        string t = resultName(target);
         ir << "  " << t << " = " << left << " + " << right << "\n";
         return t;
     }
@@ -54,7 +66,7 @@ string genExpr(const Node& n) {
     if (n.kind == "Call") {
         string args;
         for (const Node& k : n.kids) args += " " + genExpr(k);
-        string t = newTemp();
+        string t = resultName(target);
         ir << "  " << t << " = call " << nameOf(n) << args << "\n";
         return t;
     }
@@ -72,8 +84,8 @@ void genBlock(const Node& block);
 
 void genStmt(const Node& s) {
     if (s.kind == "Assign") {
-        string value = genExpr(s.kids[0]);
-        ir << "  " << nameOf(s) << " = " << value << "\n";
+        string value = genExpr(s.kids[0], nameOf(s));
+        if (!optimized || value != nameOf(s)) ir << "  " << nameOf(s) << " = " << value << "\n";
     } else if (s.kind == "Return") {
         string value = genExpr(s.kids[0]);
         ir << "  return " << value << "\n";
@@ -119,12 +131,15 @@ void genFunc(const Node& f) {
     for (const string& v : varsOf[name]) ir << ' ' << v;
     ir << "\n";
 
-    genBlock(f.kids[1]);
-    ir << "  return 0\n";
+    const Node& body = f.kids[1];
+    genBlock(body);
+    bool endsWithReturn = !body.kids.empty() && body.kids.back().kind == "Return";
+    if (!optimized || !endsWithReturn) ir << "  return 0\n";
     ir << "endfunc\n";
 }
 
-void generate(const Node& program, istream& symbols, ostream& out) {
+void generate(const Node& program, istream& symbols, ostream& out, bool slightlyOptimized) {
+    optimized = slightlyOptimized;
     readSymbols(symbols);
     ir.str("");
     labelCount = 0;

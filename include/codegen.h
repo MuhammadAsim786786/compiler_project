@@ -4,4 +4,4 @@
 #include "semantic.h"
 using namespace std;
 
-void generate(const Node& program, istream& symbols, ostream& out);
+void generate(const Node& program, istream& symbols, ostream& out, bool slightlyOptimized);

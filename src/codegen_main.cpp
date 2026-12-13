@@ -6,18 +6,20 @@
 using namespace std;
 
 int main(int argc, char** argv) {
-    if (argc != 2) {
-        cerr << "usage: codegen <file.ast>\n";
+    bool oneToOne = argc == 3 && string(argv[1]) == "-1";
+    if (argc != 2 && !oneToOne) {
+        cerr << "usage: codegen [-1] <file.ast>\n";
         return 1;
     }
-    filesystem::path base(argv[1]);
+    string astPath = argv[argc - 1];
+    filesystem::path base(astPath);
     string symbolsPath = filesystem::path(base).replace_extension(".symbols").string();
     string source = filesystem::path(base).replace_extension(".txt").string();
 
-    ifstream astIn(argv[1]);
+    ifstream astIn(astPath);
     ifstream symbolsIn(symbolsPath);
     if (!astIn) {
-        cerr << "cannot open " << argv[1] << "\n";
+        cerr << "cannot open " << astPath << "\n";
         return 1;
     }
     if (!symbolsIn) {
@@ -28,7 +30,7 @@ int main(int argc, char** argv) {
     try {
         Node program = readAst(astIn);
         ostringstream code;
-        generate(program, symbolsIn, code);
+        generate(program, symbolsIn, code, !oneToOne);
         string outPath = filesystem::path(base).replace_extension(".ir").string();
         ofstream out(outPath);
         out << code.str();
